@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0;">
+    <div class="fade-in">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="card">
+                <h1 style="text-align: center; margin-bottom: 2rem; color: #333;">
+                    <i class="fas fa-search" style="color: #ef4444;"></i> Report Lost Item
+                </h1>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form method="POST" onsubmit="return validateLostForm(this)">
+                    <div class="form-group">
+                        <label class="form-label" for="title">
+                            <i class="fas fa-tag"></i> Item Title *
+                        </label>
+                        <input type="text" class="form-input" id="title" name="title" required 
+                               placeholder="e.g., MacBook Pro 2022, Samsung Galaxy S23, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="category">
+                            <i class="fas fa-folder"></i> Category *
+                        </label>
+                        <select class="form-input" id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">📱 Electronics</option>
+                            <option value="books">📚 Books & Notes</option>
+                            <option value="clothing">👕 Clothing</option>
+                            <option value="accessories">💍 Accessories</option>
+                            <option value="bags">🎒 Bags & Wallets</option>
+                            <option value="keys">🔑 Keys</option>
+                            <option value="id_cards">🪪 ID Cards</option>
+                            <option value="documents">📄 Documents</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="description">
+                            <i class="fas fa-align-left"></i> Description *
+                        </label>
+                        <textarea class="form-input" id="description" name="description" rows="4" required 
+                                  placeholder="Describe the item in detail including color, brand, model, size, unique identifying marks, serial numbers..."></textarea>
+                        <small style="color: #666;">The more details you provide, the better chance of finding it</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="location_lost">
+                            <i class="fas fa-map-marker-alt"></i> Where did you lose it? *
+                        </label>
+                        <input type="text" class="form-input" id="location_lost" name="location_lost" required 
+                               placeholder="e.g., Student Center, Building B Room 201, Sports Complex, Parking Area">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="date_lost">
+                            <i class="fas fa-calendar"></i> When did you lose it? *
+                        </label>
+                        <input type="date" class="form-input" id="date_lost" name="date_lost" required>
+                    </div>
+                    
+                    <div style="background: #fef2f2; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-info-circle" style="color: #ef4444;"></i>
+                            <strong>Important Information</strong>
+                        </div>
+                        <p style="margin: 0; color: #666; font-size: 0.875rem;">
+                            Our system will automatically search for matches with found items. You'll be notified immediately if a potential match is found!
+                        </p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1; padding: 1rem; background: #ef4444; border-color: #ef4444;">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="padding: 1rem;">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #333;">
+                    <i class="fas fa-lightbulb"></i> Tips for Finding Lost Items
+                </h3>
+                <div style="display: grid; gap: 1rem;">
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="background: #4f46e5; color: white; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0;">1</div>
+                        <div>
+                            <strong>Be Specific</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.875rem;">Include brand, model, color, and unique features in your description</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="background: #4f46e5; color: white; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0;">2</div>
+                        <div>
+                            <strong>Check Locations</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.875rem;">Retrace your steps and check common areas you visited</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="background: #4f46e5; color: white; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0;">3</div>
+                        <div>
+                            <strong>Contact Authorities</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.875rem;">For valuable items, also report to campus security</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today's date as default for date field
+    document.getElementById('date_lost').valueAsDate = new Date();
+    
+    function validateLostForm(form) {
+        const title = form.title.value.trim();
+        const category = form.category.value;
+        const description = form.description.value.trim();
+        const location = form.location_lost.value.trim();
+        const date = form.date_lost.value;
+        
+        if (!title || !category || !description || !location || !date) {
+            alert('Please fill all required fields');
+            return false;
+        }
+        
+        if (description.length < 10) {
+            alert('Please provide a more detailed description (at least 10 characters)');
+            return false;
+        }
+        
+        // Check if date is not in the future
+        const today = new Date();
+        const selectedDate = new Date(date);
+        if (selectedDate > today) {
+            alert('Date lost cannot be in the future');
+            return false;
+        }
+        
+        return true;
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0;">
+    <div class="fade-in">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: #0ea5e9; color: white; width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <h1 style="color: #333; margin: 0;">Report Found Item</h1>
+                        <p style="color: #666; margin: 0;">Help someone find their lost item</p>
+                    </div>
+                </div>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm(this)">
+                    <div class="form-group">
+                        <label class="form-label" for="title">Item Title *</label>
+                        <input type="text" class="form-input" id="title" name="title" required 
+                               placeholder="e.g., Black iPhone 13 Pro, Blue Water Bottle">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="category">Category *</label>
+                        <select class="form-input" id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="books">Books & Notes</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="bags">Bags & Wallets</option>
+                            <option value="keys">Keys</option>
+                            <option value="id_cards">ID Cards</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="sports">Sports Equipment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="description">Description *</label>
+                        <textarea class="form-input" id="description" name="description" rows="4" required 
+                                  placeholder="Describe the item in detail including color, brand, unique features, condition..."></textarea>
+                        <small style="color: #666;">Be as detailed as possible to help the owner identify their item</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="location_found">Where did you find it? *</label>
+                        <input type="text" class="form-input" id="location_found" name="location_found" required 
+                               placeholder="e.g., Library - 2nd Floor, Computer Lab, Cafeteria">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="date_found">When did you find it? *</label>
+                        <input type="date" class="form-input" id="date_found" name="date_found" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="image">Upload Photo</label>
+                        <div style="border: 2px dashed #e5e7eb; border-radius: 8px; padding: 2rem; text-align: center; margin-bottom: 0.5rem;">
+                            <i class="fas fa-camera" style="font-size: 2rem; color: #9ca3af; margin-bottom: 1rem;"></i>
+                            <div style="color: #666; margin-bottom: 1rem;">Click to upload or drag and drop</div>
+                            <input type="file" class="form-input" id="image" name="image" accept="image/*" 
+                                   style="border: none; padding: 0;">
+                        </div>
+                        <small style="color: #666;">Upload a clear photo of the item (optional but highly recommended)</small>
+                    </div>
+                    
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-gift" style="color: #0ea5e9;"></i>
+                            <div style="font-weight: 600; color: #333;">Earn Reward Points!</div>
+                        </div>
+                        <p style="color: #666; margin: 0; font-size: 0.875rem;">
+                            You'll earn <strong>10 reward points</strong> when the item is returned to its owner. 
+                            These points can be redeemed for gift cards and other rewards.
+                        </p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1; padding: 1rem;">
+                            <i class="fas fa-paper-plane"></i> Submit Found Item Report
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="padding: 1rem;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today's date as default for date field
+    document.getElementById('date_found').valueAsDate = new Date();
+    
+    // Preview image upload
+    const imageInput = document.getElementById('image');
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // You can add image preview functionality here if needed
+                console.log('Image selected:', file.name);
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+{% endblock %}

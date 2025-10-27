@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0;">
+    <!-- Welcome Section -->
+    <div class="fade-in">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1 style="color: white; margin-bottom: 0.5rem;">Welcome back, {{ current_user.name }}! 👋</h1>
+                <p style="color: rgba(255, 255, 255, 0.9);">Here's what's happening with your lost and found items.</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 12px; text-align: center; min-width: 150px;">
+                <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.25rem;">Your Code</div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: #4f46e5;">{{ current_user.unique_code }}</div>
+            </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-4" style="margin-bottom: 3rem; gap: 1.5rem;">
+            <div class="card stats-card" style="border-left: 4px solid #4f46e5;">
+                <div class="stats-number">{{ stats.items_found }}</div>
+                <div class="stats-label">Items Found</div>
+                <div style="font-size: 0.875rem; color: #666; margin-top: 0.5rem;">
+                    <i class="fas fa-arrow-up" style="color: #10b981;"></i>
+                    Helping others
+                </div>
+            </div>
+            
+            <div class="card stats-card" style="border-left: 4px solid #ef4444;">
+                <div class="stats-number">{{ stats.items_lost }}</div>
+                <div class="stats-label">Items Lost</div>
+                <div style="font-size: 0.875rem; color: #666; margin-top: 0.5rem;">
+                    <i class="fas fa-search" style="color: #f59e0b;"></i>
+                    Searching for matches
+                </div>
+            </div>
+            
+            <div class="card stats-card" style="border-left: 4px solid #10b981;">
+                <div class="stats-number">{{ stats.items_returned }}</div>
+                <div class="stats-label">Items Returned</div>
+                <div style="font-size: 0.875rem; color: #666; margin-top: 0.5rem;">
+                    <i class="fas fa-check" style="color: #10b981;"></i>
+                    Success stories
+                </div>
+            </div>
+            
+            <div class="card stats-card" style="border-left: 4px solid #f59e0b;">
+                <div class="stats-number">{{ stats.reward_points }}</div>
+                <div class="stats-label">Reward Points</div>
+                <div style="font-size: 0.875rem; color: #666; margin-top: 0.5rem;">
+                    <i class="fas fa-gift" style="color: #f59e0b;"></i>
+                    Earned rewards
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions & User Info -->
+        <div class="grid grid-2" style="margin-bottom: 3rem; gap: 2rem;">
+            <!-- Quick Actions -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin: 0;">Quick Actions</h3>
+                    <i class="fas fa-bolt" style="color: #f59e0b; font-size: 1.25rem;"></i>
+                </div>
+                
+                <div style="display: grid; gap: 1rem;">
+                    <a href="{{ url_for('report_lost') }}" class="quick-action-btn">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="background: #ef4444; color: white; width: 2.5rem; height: 2.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Report Lost Item</div>
+                                <div style="font-size: 0.875rem; color: #666;">Can't find something? Report it here</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: #9ca3af;"></i>
+                    </a>
+                    
+                    <a href="{{ url_for('report_found') }}" class="quick-action-btn">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="background: #0ea5e9; color: white; width: 2.5rem; height: 2.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Report Found Item</div>
+                                <div style="font-size: 0.875rem; color: #666;">Found something? Help return it</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: #9ca3af;"></i>
+                    </a>
+                    
+                    <a href="{{ url_for('search') }}" class="quick-action-btn">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="background: #22c55e; color: white; width: 2.5rem; height: 2.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Search Items</div>
+                                <div style="font-size: 0.875rem; color: #666;">Browse lost and found items</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: #9ca3af;"></i>
+                    </a>
+                    
+                    <a href="{{ url_for('matches') }}" class="quick-action-btn">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="background: #a855f7; color: white; width: 2.5rem; height: 2.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">View Matches</div>
+                                <div style="font-size: 0.875rem; color: #666;">Check potential item matches</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: #9ca3af;"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- User Info & Rewards -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin: 0;">Your Profile</h3>
+                    <i class="fas fa-user-circle" style="color: #4f46e5; font-size: 1.25rem;"></i>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                        <div style="background: #4f46e5; color: white; width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                            {{ current_user.name[0] | upper }}
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; color: #333;">{{ current_user.name }}</div>
+                            <div style="font-size: 0.875rem; color: #666;">{{ current_user.email }}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; gap: 0.75rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #666;">Unique Code:</span>
+                            <span style="font-weight: 600; color: #333;">{{ current_user.unique_code }}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #666;">Phone:</span>
+                            <span style="font-weight: 600; color: #333;">{{ current_user.phone or 'Not provided' }}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #666;">Member since:</span>
+                            <span style="font-weight: 600; color: #333;">{{ current_user.created_at.strftime('%b %d, %Y') }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rewards Section -->
+                <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 1.5rem; border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h4 style="margin: 0; color: white;">Reward Points</h4>
+                        <i class="fas fa-gift" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;">{{ current_user.reward_points }} pts</div>
+                    <div style="font-size: 0.875rem; opacity: 0.9;">
+                        Earn points by helping others return lost items!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity & Quick Stats -->
+        <div class="grid grid-2" style="gap: 2rem;">
+            <!-- Recent Activity -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin: 0;">Recent Activity</h3>
+                    <i class="fas fa-history" style="color: #6b7280;"></i>
+                </div>
+                
+                {% if recent_items %}
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f8fafc;">
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Item</th>
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Type</th>
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in recent_items %}
+                                <tr style="border-bottom: 1px solid #e5e7eb; transition: background-color 0.2s;">
+                                    <td style="padding: 1rem;">
+                                        <div style="font-weight: 500; color: #333;">{{ item.title }}</div>
+                                        <div style="font-size: 0.875rem; color: #666; margin-top: 0.25rem;">{{ item.category | title }}</div>
+                                    </td>
+                                    <td style="padding: 1rem;">
+                                        {% if item.found_by == current_user.id %}
+                                            <span class="badge badge-success">
+                                                <i class="fas fa-hand-holding-heart"></i> Found
+                                            </span>
+                                        {% else %}
+                                            <span class="badge badge-danger">
+                                                <i class="fas fa-search"></i> Lost
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="padding: 1rem; color: #666; font-size: 0.875rem;">
+                                        {{ item.created_at.strftime('%m/%d/%Y') }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div style="text-align: center; padding: 3rem 2rem; color: #666;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <div style="font-size: 1.125rem; margin-bottom: 0.5rem;">No activity yet</div>
+                        <p>Start by reporting a lost or found item!</p>
+                        <a href="{{ url_for('report_lost') }}" class="btn btn-primary" style="margin-top: 1rem;">
+                            Get Started
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Quick Stats & Tips -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin: 0;">Tips & Updates</h3>
+                    <i class="fas fa-lightbulb" style="color: #f59e0b;"></i>
+                </div>
+                
+                <div style="display: grid; gap: 1.5rem;">
+                    <!-- Success Rate -->
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #0ea5e9;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-chart-line" style="color: #0ea5e9; font-size: 1.5rem;"></i>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Success Rate</div>
+                                <div style="font-size: 0.875rem; color: #666;">85% of lost items are returned</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Tip -->
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #22c55e;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-tip" style="color: #22c55e; font-size: 1.5rem;"></i>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Pro Tip</div>
+                                <div style="font-size: 0.875rem; color: #666;">Add clear photos to increase match chances by 60%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Rewards Info -->
+                    <div style="background: #faf5ff; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #a855f7;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-gift" style="color: #a855f7; font-size: 1.5rem;"></i>
+                            <div>
+                                <div style="font-weight: 600; color: #333;">Earn Rewards</div>
+                                <div style="font-size: 0.875rem; color: #666;">Get 10 points for every item you help return</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <a href="{{ url_for('search') }}" class="btn btn-secondary" style="padding: 0.75rem; text-align: center;">
+                            <i class="fas fa-search"></i> Search
+                        </a>
+                        <a href="{{ url_for('matches') }}" class="btn btn-secondary" style="padding: 0.75rem; text-align: center;">
+                            <i class="fas fa-link"></i> Matches
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .grid-4 {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    
+    .quick-action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem;
+        background: white;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid #e5e7eb;
+        color: inherit;
+    }
+    
+    .quick-action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-color: #4f46e5;
+        color: inherit;
+    }
+    
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .badge-success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+    
+    .badge-danger {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+    
+    @media (max-width: 768px) {
+        .grid-4 {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<script>
+    // Add smooth animations for dashboard elements
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate stats cards with counting effect
+        const statsNumbers = document.querySelectorAll('.stats-number');
+        
+        statsNumbers.forEach(stat => {
+            const target = parseInt(stat.textContent);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                stat.textContent = Math.floor(current);
+            }, 30);
+        });
+        
+        // Add hover effects to table rows
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8fafc';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+        
+        // Add loading animation to quick action buttons
+        const quickActionBtns = document.querySelectorAll('.quick-action-btn');
+        quickActionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.fa-chevron-right');
+                if (icon) {
+                    icon.className='fas fa-spinner fa-spin';
+                }
+            });
+        });
+    });
+    </script>
+    {% endblock %}

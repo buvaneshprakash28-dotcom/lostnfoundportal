@@ -1,0 +1,9 @@
+{
+    "python.defaultInterpreterPath": "./venv",
+    "python.analysis.autoImportCompletions": true,
+    "files.autoSave": "afterDelay",
+    "editor.formatOnSave": true,
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.python"
+    }
+}

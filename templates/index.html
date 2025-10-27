@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div class="slide-in">
+            <h1 style="font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: white;">
+                Lost Something?<br>Found Something?
+            </h1>
+            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 2.5rem;">
+                Our campus Lost & Found portal helps you reunite with your lost items. 
+                Report lost items, upload found items, and get rewarded for helping others.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                {% if not current_user %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        <i class="fas fa-rocket"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="fade-in">
+            <div class="card" style="text-align: center; padding: 3rem;">
+                <i class="fas fa-search" style="font-size: 4rem; color: #4f46e5; margin-bottom: 1.5rem;"></i>
+                <h2 style="margin-bottom: 1rem; color: #333;">How It Works</h2>
+                <div style="text-align: left;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                        <div style="background: #4f46e5; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">1</div>
+                        <span>Report lost or found items with descriptions and photos</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                        <div style="background: #4f46e5; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">2</div>
+                        <span>Our system automatically matches lost and found items</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                        <div style="background: #4f46e5; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">3</div>
+                        <span>Get connected and arrange pickup at convenient locations</span>
+                    </div>
+                    <div style="display: flex; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                        <div style="background: #4f46e5; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">4</div>
+                        <span>Earn reward points for helping others</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="grid grid-3" style="margin-top: 6rem; gap: 2rem;">
+        <div class="card text-center">
+            <div style="background: #4f46e5; color: white; width: 4rem; height: 4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3 style="color: #333; margin-bottom: 1rem;">Quick Matching</h3>
+            <p style="color: #666;">Our smart algorithm instantly matches lost and found items based on descriptions and locations.</p>
+        </div>
+        
+        <div class="card text-center">
+            <div style="background: #10b981; color: white; width: 4rem; height: 4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 style="color: #333; margin-bottom: 1rem;">Secure & Safe</h3>
+            <p style="color: #666;">All interactions are monitored through our secure portal to ensure safe item returns.</p>
+        </div>
+        
+        <div class="card text-center">
+            <div style="background: #f59e0b; color: white; width: 4rem; height: 4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h3 style="color: #333; margin-bottom: 1rem;">Earn Rewards</h3>
+            <p style="color: #666;">Get rewarded with points for helping return lost items to their owners.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.text-center {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
